@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wikipedia - The Free Encyclopedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navbar -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-2xl">W</div>
+                    <span class="text-3xl font-bold text-blue-600">Wikipedia</span>
+                </div>
+                <div class="hidden md:flex gap-6 text-sm font-medium">
+                    <a href="#" onclick="showSection('home')" class="hover:text-blue-600">Home</a>
+                    <a href="#" onclick="showSection('explore')" class="hover:text-blue-600">Explore</a>
+                    <a href="#" onclick="showCreateArticle()" class="hover:text-blue-600">Create Article</a>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="flex-1 max-w-xl mx-8">
+                <input id="search-input" type="text" placeholder="Search Wikipedia" 
+                       class="w-full border border-gray-300 rounded-full px-6 py-3 focus:outline-none focus:border-blue-500"
+                       onkeyup="if(event.key === 'Enter') searchArticles()">
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="showLoginModal()" id="login-btn" class="font-medium">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home-section" class="section">
+        <!-- Hero -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-20">
+            <div class="max-w-5xl mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-6">The Free Encyclopedia</h1>
+                <p class="text-xl">A global knowledge base written by volunteers</p>
+            </div>
+        </div>
+
+        <!-- Featured Articles -->
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-2xl font-semibold mb-6">Featured Articles</h2>
+            <div id="featured-articles" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- EXPLORE SECTION -->
+    <section id="explore-section" class="section hidden max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold mb-8">Explore Wikipedia</h2>
+        <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Article View -->
+    <section id="article-section" class="section hidden max-w-4xl mx-auto px-6 py-12 bg-white">
+        <button onclick="backToHome()" class="text-blue-600 mb-6">← Back to Home</button>
+        <h1 id="article-title" class="text-4xl font-bold mb-8"></h1>
+        <div id="article-content" class="prose max-w-none text-gray-700 leading-relaxed"></div>
+    </section>
+
+    <!-- Create Article Modal -->
+    <div id="create-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl max-w-2xl w-full mx-4 p-8">
+            <h2 class="text-2xl font-bold mb-6">Create New Article</h2>
+            <input id="new-title" type="text" placeholder="Article Title" class="w-full p-4 border rounded-2xl mb-6">
+            <textarea id="new-content" placeholder="Write your article content here..." rows="10" class="w-full p-4 border rounded-3xl"></textarea>
+            <button onclick="createArticle()" class="mt-6 w-full bg-blue-600 text-white py-4 rounded-2xl font-semibold">Publish Article</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4">
+            <h2 class="text-2xl font-bold mb-6">Welcome to Wikipedia</h2>
+            <input id="login-email" type="text" placeholder="Username or Email" class="w-full p-4 border rounded-2xl mb-4">
+            <button onclick="login()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-semibold">Log In</button>
+            <p onclick="closeLoginModal()" class="text-center mt-6 text-blue-600 cursor-pointer">Close</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
